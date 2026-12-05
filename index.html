@@ -1,0 +1,173 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>1сео | Адаптация</title><style>*{box-sizing:border-box}
+:root{--ink:#252f48;--blue:#4156c5;--red:#df072d;--line:#dce1ec;--pale:#f2f7ff}
+body{margin:0;background:#f8f9fc;color:var(--ink);font:16px/1.5 'Segoe UI',Arial,sans-serif}
+header,main{max-width:1280px;margin:auto;padding:20px clamp(16px,4vw,60px)}
+header{display:flex;align-items:center;gap:18px;background:white;border-bottom:1px solid var(--line)}
+.logo{font:bold 2rem/1 Arial,sans-serif;letter-spacing:-.08em;color:var(--ink);white-space:nowrap}.logo span{color:var(--red)}
+header strong{border-left:1px solid var(--line);padding-left:18px}nav{display:flex;margin-left:auto;gap:6px}
+button,input,textarea,select{font:inherit;color:inherit;border:1px solid #c9cfdf;border-radius:8px;padding:9px 14px;background:white;max-width:100%}
+button,summary{cursor:pointer;font-weight:600}button:hover,nav button[aria-current=page]{color:#2f4099;background:#edf0ff;border-color:#abb5eb}button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.primary,.primary:hover{color:white;background:var(--red);border-color:var(--red)}.primary:hover{background:#b80828}
+section,article,details{background:white;border:1px solid var(--line);border-radius:14px;padding:clamp(16px,2.4vw,30px);margin:14px 0}
+section.hero{position:relative;overflow:hidden;isolation:isolate;border:0;background:linear-gradient(112deg,#253473,#4156c5);padding:clamp(25px,4vw,54px);color:white}
+.hero:after{content:'';position:absolute;z-index:-1;width:36%;height:145%;right:-6%;top:-16%;border:clamp(16px,3vw,44px) solid #ffffff24;transform:skew(-20deg);border-bottom-color:#df072d}
+.hero>div{font-size:.875rem;letter-spacing:.1em;text-transform:uppercase;font-weight:650}.hero p{margin:0;max-width:65ch}
+h1{font-size:clamp(2rem,4.2vw,3.8rem);line-height:1.04;letter-spacing:-.045em;margin:12px 0 18px;overflow-wrap:anywhere}h2{font-size:clamp(1.3rem,2.2vw,1.8rem);line-height:1.2;letter-spacing:-.025em}
+.row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+#query{width:min(100%,36rem)}#list .row{display:grid;grid-template-columns:1.4fr 1.1fr 1fr auto;padding:18px 22px}#list .row>div{min-width:0;overflow-wrap:anywhere}#list strong{font-size:1.1rem}
+small{display:block;color:#54617a}progress{accent-color:var(--blue);width:min(100%,9rem);height:10px}label{display:block;margin:12px 0}input[type=checkbox]{accent-color:var(--blue)}textarea,dialog input{width:100%;margin-top:5px}textarea{min-height:64px;resize:vertical}
+details{padding:16px 20px}summary::marker{color:var(--blue)}details[open]{border-color:#aab5e3}details article{background:var(--pale)}dialog{width:min(480px,95vw);padding:26px;border:0;border-radius:16px;color:var(--ink)}dialog::backdrop{background:#222a48a6}
+@media(max-width:780px){#list .row{grid-template-columns:1fr 1fr}#list button{justify-self:start}}
+@media(max-width:550px){header{flex-wrap:wrap;gap:10px}nav{width:100%;margin:0}nav button{flex:1}main{padding-top:8px}#list .row{grid-template-columns:1fr}section,article,details{padding:14px}.hero:after{opacity:.5}}
+nav{flex-wrap:wrap}.quizOuter{padding:0;border:0;margin:0;min-width:0}.quizOuter fieldset{margin:16px 0;padding:12px;border:1px solid var(--line);border-radius:8px;min-width:0}.quizOuter legend{font-weight:600}#managerForm input,main section>label select,#managerForm select{display:block;width:100%;margin-top:5px}#managerForm input{max-width:40rem}</style><header><b class="logo"><span>1</span>СЕО</b><strong>Адаптация</strong><nav><button onclick="if(canLeaveEditor())home()">Сотрудники</button> <button onclick="if(canLeaveEditor())kb()">База знаний</button> <button onclick="if(canLeaveEditor())manager()">Менеджер</button> <button type="button" onclick="document.getElementById('support').showModal()">Поддержка</button> <a href="http://127.0.0.1:8765/" target="_blank" rel="noopener">Общая CRM</a></nav></header><main id="app"></main><dialog id="dlg"><form id="form"><h2>Новый сотрудник</h2><label>Имя и фамилия<input required name="person"></label><label>Должность<input required name="job"></label><label>Наставник<input required name="mentor"></label><label>Дата выхода<input type="date" required name="start"></label><button class="primary">Создать план</button><button type="button" onclick="dlg.close()">Отмена</button></form></dialog><dialog id="support" aria-labelledby="supportTitle"><form method="dialog" id="supportForm"><h2 id="supportTitle">Сообщить об ошибке</h2><p>Письмо откроется в вашей почтовой программе. Укажите адрес ответственного за CRM и отправьте обращение.</p><label>Что пошло не так?<textarea name="issue" required maxlength="1600" placeholder="Например: ввожу фамилию в поиск, но карточка не появляется."></textarea></label><p><button class="primary" type="submit">Открыть письмо</button> <button onclick="if(canLeaveEditor())manager()">Менеджер</button> <button type="button" onclick="document.getElementById('support').close()">Закрыть</button></p><small>Если письмо не открылось, скопируйте описание и отправьте ответственному за CRM.</small></form></dialog><script>function supportMail(issue) {
+  return 'mailto:?subject=' + encodeURIComponent('1СЕО · Ошибка в CRM адаптации') + '&body=' + encodeURIComponent(issue.trim());
+}
+document.getElementById('supportForm').addEventListener('submit', event => {
+  event.preventDefault();
+  const issue = event.currentTarget.elements.issue;
+  if (!issue.value.trim()) { issue.focus(); return; }
+  window.location.href = supportMail(issue.value);
+});
+
+
+const articles=[['Первый рабочий день','Вместе с наставником проверьте доступ к почте, календарю и рабочей доске. Отправьте тестовое сообщение. Запишите, к кому обращаться по вопросам доступа.'],['Как поставить задачу','Укажите цель, срок и ожидаемый результат. Для SEO-аудита приложите адрес страницы и пример проблемы. До начала работы согласуйте критерии приёмки с наставником.'],['Встреча с наставником','Подготовьте пример выполненной работы, один вопрос и одну трудность. В конце встречи зафиксируйте следующий шаг, ответственного и дату.'],['Итог испытательного срока','Соберите выполненные задачи и обратную связь. Сравните результаты с целями первого месяца. Обсудите выводы с руководителем и запишите обоснование решения.']];
+const stages=[['Первый день','Выдать доступы','Познакомиться с наставником'],['Первый месяц','Согласовать цели','Выполнить задачу с наставником'],['Второй месяц','Самостоятельно выполнить задачу','Получить обратную связь'],['Третий месяц','Подготовить результаты','Провести итоговую встречу']];
+const key='1seo-demo-v1',today=()=>new Date().toLocaleDateString('sv-SE'), esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),fmt=d=>d.split('-').reverse().join('.');
+function end(s){let [y,m,d]=s.split('-').map(Number);return new Date(y,m+2,Math.min(d,new Date(y,m+3,0).getDate())).toLocaleDateString('sv-SE')}
+let people=JSON.parse(localStorage.getItem(key)||'null')||[{person:'Анна Волкова',job:'SEO-специалист',mentor:'Илья Миронов',start:today(),tasks:[0,1],note:'',result:''}];function save(){localStorage.setItem(key,JSON.stringify(people))}
+function addSearchExamples() {
+  const examples = [
+    ['Илья Соколов', 'SEO-аналитик'],
+    ['Мария Соколова', 'Контент-редактор'],
+    ['Денис Крылов', 'SEO-специалист'],
+    ['Алина Белова', 'Веб-дизайнер'],
+    ['Павел Орлов', 'Менеджер проектов']
+  ];
+  let added = false;
+  for (const [person, job] of examples) {
+    if (people.some(employee => employee.person === person && employee.job === job)) continue;
+    people.push({person, job, mentor:'Илья Миронов', start:today(), tasks:[], note:'', result:''});
+    added = true;
+  }
+  if (added) save();
+}
+if(!localStorage.getItem('1seo-search-seeded')){addSearchExamples();localStorage.setItem('1seo-search-seeded','1')}
+function home(){app.innerHTML='<section class="hero"><div>Рабочее пространство HR</div><h1>Адаптация сотрудников</h1><p>От первого рабочего дня до итоговой встречи с руководителем.</p></section><div class="row"><h2>Сотрудники · '+people.length+'</h2><button class="primary" onclick="dlg.showModal()">Добавить сотрудника</button></div><input id="query" placeholder="Поиск по имени или должности" aria-label="Поиск сотрудников" oninput="rows(this.value)"><div id="list"></div>';rows('')}
+function rows(q){list.innerHTML=people.map((p,i)=>(p.person+' '+p.job).toLowerCase().includes(q.toLowerCase())?'<article class="row"><div><strong>'+esc(p.person)+'</strong><small>'+esc(p.job)+'</small></div><div>'+esc(p.result||'На испытательном сроке')+'<small>До '+fmt(end(p.start))+'</small></div><div><progress max="8" value="'+p.tasks.length+'"></progress><small>'+p.tasks.length+' из 8 контрольных пунктов</small></div><button onclick="card('+i+')">Открыть карточку</button></article>':'').join('')||'<p>Сотрудники не найдены.</p>'}
+form.onsubmit=e=>{e.preventDefault();people.push({...Object.fromEntries(new FormData(form)),tasks:[],note:'',result:''});save();dlg.close();form.reset();card(people.length-1)};
+function kb(){app.innerHTML='<section class="hero"><div>Справочник команды</div><h1>База знаний</h1><p>Учебные материалы для сотрудника и наставника.</p></section>'+articles.map(a=>'<details><summary>'+a[0]+'</summary><p>'+a[1]+'</p></details>').join('')}
+const weeks = [["Знакомство","Согласовать с наставником цели на месяц и дату встречи.","Проверить почту, CRM и базу знаний. Записать недостающие доступы.","Сохранить контакты коллег по контенту, аналитике и разработке.","Разобрать закрытую задачу: найти постановку, результат и комментарий при приёмке.","Создать карточку задачи с целью, сроком и критерием готовности."],["Знакомство с проектом","Описать услуги учебного проекта и его клиентов.","Выбрать пять разделов сайта и записать назначение каждого.","Подобрать десять запросов для одной услуги.","Сгруппировать запросы по намерениям пользователей.","Обсудить спорные запросы и сохранить согласованную группировку."],["Работа со страницей","Выбрать страницу, записать адрес, назначение и целевой запрос.","Проверить title и H1, оценить точность формулировок.","Выписать три вопроса клиента, на которые страница не отвечает.","Предложить новые заголовки и одно изменение текста. Обосновать выбор.","Внести замечания наставника и приложить итоговый вариант к задаче."],["Первая законченная задача","Выбрать похожую страницу и уточнить ожидаемый результат.","Проверить страницу по чек-листу и привести примеры.","Оформить рекомендации для редактора.","Сверить изменения с рекомендациями, отметить доработки.","На встрече записать принятую работу, трудность и цель следующего месяца."],["Поисковые запросы","Выбрать услугу и уточнить регион продвижения.","Собрать до двадцати подходящих запросов в таблицу.","Убрать повторы и объяснить два исключения.","Сопоставить группы со страницами. Отметить группы без страницы.","Передать таблицу наставнику и разобрать спорную группу."],["Задание для редактора","Выбрать группу запросов и описать задачу посетителя.","Изучить три страницы из выдачи. Выписать темы и вопросы.","Подготовить структуру материала с заголовками.","Оформить задание: аудитория, цель, структура и критерии приёмки.","Ответить на вопросы редактора и сдать уточнённое задание."],["Проверка сайта","Согласовать участок проверки и список страниц.","Проверить внутренние ссылки, записать источники и адреса назначения.","Найти пропуски и повторы в заголовках.","Проверить три страницы на телефоне. Приложить снимки проблем.","Расставить приоритеты и оформить главную находку с шагами проверки."],["Аналитика и отчёт","Найти показы, клики и переходы из поиска в учебном отчёте.","Сравнить два равных периода для одного раздела. Сохранить даты и значения.","Выбрать страницу с изменением. Отделить наблюдение от гипотезы.","Подготовить таблицу, два вывода и следующий шаг.","Обсудить отчёт и записать, какие задачи уже можно вести самостоятельно."],["Планирование проекта","Выбрать участок проекта из нескольких страниц.","Сохранить исходные показатели и ссылки на источники.","Предложить улучшения и привести примеры.","Согласовать две приоритетные задачи и критерии приёмки.","Завести обе задачи в CRM, указать сроки и проверяющих."],["Выполнение","Подготовить изменения по первой задаче.","Проверить результат по критериям и передать на согласование.","Подготовить изменения по второй задаче.","Разобрать замечания и внести согласованные исправления.","Обновить карточки и составить сводку о ходе работ."],["Контроль качества","Проверить, какие изменения внесены на сайт или стенд.","Сверить первую задачу с критериями и приложить подтверждение.","Проверить вторую задачу и описать расхождения.","Проверить исправления или повторить проверку на мобильном экране.","Закрыть принятые задачи и добавить полезный пример в базу знаний."],["Подготовка итогов","Собрать ссылки на выполненные задачи за три месяца.","Выбрать два примера и описать свой вклад.","Сопоставить результаты с первоначальными целями. Приложить подтверждения.","Получить отзыв наставника по самостоятельности, качеству и срокам.","Подготовить итоговый отчёт и предложить две цели на следующий квартал."]];
+function calendar(start) {
+  const days = [], limit = end(start);
+  const date = new Date(start + 'T12:00:00');
+  while (date.toLocaleDateString('sv-SE') <= limit) {
+    if (date.getDay() % 6 !== 0) days.push(date.toLocaleDateString('sv-SE'));
+    date.setDate(date.getDate() + 1);
+  }
+  return days;
+}
+function taskText(p,days,n) {
+    if (p.customTasks?.[n]) return p.customTasks[n];
+    if (n < 60) return weeks[Math.floor(n/5)][1+n%5];
+    if (n === days.length-1) return 'Провести итоговую встречу. Руководителю — зафиксировать решение и дальнейшие шаги.';
+    if (n === 60) return 'Передать итоговый отчёт руководителю и согласовать повестку встречи.';
+    return 'Разобрать открытый вопрос по итоговому отчёту и записать договорённости.';
+  }
+function dailyPlan(i) {
+  const p = people[i], days = calendar(p.start), current = days.indexOf(today());
+  const done = p.daily || {};
+
+  let html = '<section><small>Учебный маршрут · SEO-специалист</small><h2>Сегодня</h2><p>'+ (current>=0 ? esc(taskText(p,days,current)) : today()<p.start ? 'Первая задача запланирована на '+fmt(days[0])+'.' : today()>days.at(-1) ? 'Плановый период завершён.' : 'Сегодня выходной по графику плана.')+'</p><h2>Задачи по рабочим дням</h2><p id="dailyCount"></p>';
+  for (let k=0;k*5<days.length;k++) {
+    const title = weeks[k]?.[0] || 'Итоговая встреча';
+    html += '<details '+(Math.floor(current/5)===k?'open':'')+'><summary>Неделя '+(k+1)+' · '+title+'</summary>';
+    days.slice(k*5,k*5+5).forEach((date,j)=>{
+      const n=k*5+j, item=done[n]||{};
+      html += '<article><small>'+fmt(date)+'</small><label><input type="checkbox" '+(item.checked?'checked ':'')+(p.result?'disabled ':'')+'onchange="recordDay('+i+','+n+',\'checked\',this.checked)"> '+esc(taskText(p,days,n))+'</label><label>Результат или ссылка<textarea '+(p.result?'readonly ':'')+'oninput="recordDay('+i+','+n+',\'text\',this.value)">'+esc(item.text||'')+'</textarea></label></article>';
+    });
+    html += '</details>';
+  }
+  return html.replace('id="dailyCount">','id="dailyCount">'+dailyCount(p))+'</section>';
+}
+function dailyCount(p){return 'Выполнено: '+Object.values(p.daily||{}).filter(x=>x.checked).length+' из '+calendar(p.start).length;}
+function recordDay(i,n,field,value){
+  const p=people[i];
+  if(p.result)return;
+  p.daily ||= {};
+  p.daily[n] ||= {};
+  p.daily[n][field]=value;
+  save();
+  if(field==='checked')document.getElementById('dailyCount').textContent=dailyCount(p);
+}
+
+const quizzes = [[["Как проверить рабочие доступы?",["Открыть только главную страницу CRM","Открыть почту, календарь и доску, отправить тестовое сообщение","Дождаться первой задачи"],1],["Доступ к доске закрыт. Что поможет решить вопрос?",["Записанный контакт ответственного за доступы","Личный аккаунт коллеги","Новая карточка проекта"],0]],[["Когда согласуют критерии приёмки?",["После закрытия задачи","При подведении итогов месяца","До начала работы"],2],["Что приложить к задаче на SEO-аудит?",["Только название проекта","Адрес страницы и пример проблемы","Список всех клиентов"],1]],[["Что подготовить к встрече с наставником?",["Пример работы, вопрос и трудность","Только список отработанных часов","Только план на следующий квартал"],0],["Как зафиксировать итог встречи?",["Отметить факт встречи","Переслать приглашение","Записать следующий шаг, ответственного и дату"],2]],[["С чем сравнить результаты испытательного срока?",["С числом задач у коллег","С целями первого месяца","С количеством встреч"],1],["Как оформить итог после сбора работ и отзывов?",["Обсудить выводы с руководителем и записать обоснование","Просто закрыть все карточки","Удалить завершённые задачи"],0]]];
+function quizScore(k, answers) {
+  return quizzes[k].filter((q,j) => answers[j] === q[2]).length;
+}
+function quizBody(i,k) {
+  const p = people[i], previous = p.quizAnswers?.[k];
+  const questions = quizzes[k].map(([prompt,choices],j) => {
+    const options = choices.map((choice,v) => '<label><input required type="radio" name="q'+j+'" value="'+v+'" '+(previous?.[j]===v?'checked':'')+'> '+choice+'</label>').join('');
+    return '<fieldset><legend>'+prompt+'</legend>'+options+'</fieldset>';
+  }).join('');
+  const feedback = previous ? '<p><strong>Последний результат: '+quizScore(k,previous)+' из '+quizzes[k].length+'</strong></p><ol>'+quizzes[k].map(([prompt,choices,correct],j)=>'<li>'+ (previous[j]===correct?'Верно. ':'Ошибка. Правильный ответ: ')+choices[correct]+'</li>').join('')+'</ol>' : '';
+  return '<form onsubmit="submitQuiz(event,'+i+','+k+')"><fieldset class="quizOuter" '+(p.result?'disabled':'')+'>'+questions+'</fieldset>'+(p.result?'':'<button>Проверить ответы</button>')+'</form><div role="status">'+feedback+'</div>';
+}
+function quizPanel(i,k) {
+  return '<details><summary>Тест · '+articles[k][0]+'</summary><div id="quiz-'+k+'">'+quizBody(i,k)+'</div></details>';
+}
+function submitQuiz(event,i,k) {
+  event.preventDefault();
+  const p=people[i];
+  if(p.result)return;
+  const values=new FormData(event.currentTarget);
+  const answers=quizzes[k].map((q,j)=>values.has('q'+j)?Number(values.get('q'+j)):-1);
+  if(answers.some((v,j)=>!Number.isInteger(v)||v<0||v>=quizzes[k][j][1].length))return;
+  p.quizAnswers ||= {};
+  p.quizAnswers[k]=answers;
+  save();
+  document.getElementById('quiz-'+k).innerHTML=quizBody(i,k);
+}
+
+function manager(i=0,w=0){
+  const p=people[i], days=calendar(p.start), locked=p.result?' disabled':'';
+  const options=people.map((e,j)=>'<option value="'+j+'" '+(i===j?'selected':'')+'>'+esc(e.person)+' · '+esc(e.job)+'</option>').join('');
+  const weekOptions=days.filter((_,j)=>j%5===0).map((date,j)=>'<option value="'+j+'" '+(w===j?'selected':'')+'>Неделя '+(j+1)+' · '+fmt(date)+'</option>').join('');
+  const fields=[['person','Имя и фамилия'],['job','Должность'],['mentor','Наставник']].map(([key,title])=>'<label>'+title+'<input name="'+key+'" required maxlength="160" value="'+esc(p[key])+'"></label>').join('');
+  const tasks=days.slice(w*5,w*5+5).map((date,j)=>{
+    const n=w*5+j;
+    return '<label>'+fmt(date)+'<textarea required maxlength="2000" name="day'+n+'">'+esc(taskText(p,days,n))+'</textarea></label>';
+  }).join('');
+  app.innerHTML='<section class="hero"><div>Рабочее пространство HR</div><h1>Менеджер</h1><p>Карточки сотрудников и индивидуальные задания на неделю.</p></section><section><label>Сотрудник<select onchange="changeEditor(this,'+i+',0,true)">'+options+'</select></label><button onclick="leaveEditor('+i+')">Открыть карточку</button></section><form id="managerForm" onsubmit="saveEditor(event,'+i+','+w+')"><article><h2>Данные сотрудника</h2><fieldset class="quizOuter" '+locked+'>'+fields+'</fieldset></article><article><h2>Редактор задач</h2><label>Неделя<select onchange="changeEditor(this,'+i+','+w+',false)">'+weekOptions+'</select></label><fieldset class="quizOuter" '+locked+'>'+tasks+'</fieldset></article>'+(p.result?'<p>Испытательный срок завершён. План доступен для просмотра.</p>':'<button class="primary">Сохранить изменения</button>')+'<p role="status" id="editorStatus"></p></form>';
+}
+function changeEditor(select,i,w,employee){
+  const next=Number(select.value);
+  if(!canLeaveEditor()){select.value=employee?i:w;return}
+  manager(employee?next:i,employee?0:next);
+}
+function canLeaveEditor(){
+  const form=document.getElementById('managerForm');
+  return !form||!Array.from(form.querySelectorAll('input,textarea')).some(f=>f.value!==f.defaultValue)||confirm('Выйти без сохранения изменений?');
+}
+function leaveEditor(i){if(canLeaveEditor())card(i)}
+function saveEditor(event,i,w){
+  event.preventDefault();
+  const p=people[i];if(p.result)return;
+  const form=event.currentTarget, values={};
+  for(const field of form.querySelectorAll('input,textarea')){
+    const value=field.value.trim();
+    if(!value){field.focus();document.getElementById('editorStatus').textContent='Заполните поле перед сохранением.';return}
+    values[field.name]=value;
+  }
+  for(const key of ['person','job','mentor'])p[key]=values[key];
+  p.customTasks ||= {};
+  const days=calendar(p.start);
+  days.slice(w*5,w*5+5).forEach((date,j)=>{const n=w*5+j;p.customTasks[n]=values['day'+n]});
+  save();manager(i,w);document.getElementById('editorStatus').textContent='Изменения сохранены.';
+}
+
+function card(i){let p=people[i];app.innerHTML='<button onclick="home()">К списку сотрудников</button><section class="hero"><div>'+esc(p.job)+'</div><h1>'+esc(p.person)+'</h1><p>Наставник · '+esc(p.mentor)+'<br>Испытательный срок · '+fmt(p.start)+' — '+fmt(end(p.start))+'</p></section>'+dailyPlan(i)+'<h2>Контрольные этапы</h2>'+stages.map((s,k)=>'<article><h2>'+s[0]+'</h2>'+s.slice(1).map((t,j)=>{let n=k*2+j;return '<label><input type="checkbox" '+(p.tasks.includes(n)?'checked ':'')+(p.result?'disabled ':'')+'onchange="toggle('+i+','+n+',this.checked)"> '+t+'</label>'}).join('')+'<details><summary>'+articles[k][0]+'</summary><p>'+articles[k][1]+'</p></details>'+quizPanel(i,k)+'</article>').join('')+'<article><h2>Обратная связь и итог</h2><label>Комментарий руководителя<textarea id="note" '+(p.result?'readonly':'')+'>'+esc(p.note)+'</textarea></label>'+(p.result?'<strong>'+esc(p.result)+'</strong>':'<label>Решение <select id="decision"><option value="">На испытательном сроке</option><option>Испытание пройдено</option><option>Испытание не пройдено</option></select></label><button class="primary" onclick="finish('+i+')">Сохранить</button>')+'<p role="status" id="msg"></p></article>'}
+function toggle(i,n,on){people[i].tasks=people[i].tasks.filter(v=>v!==n);if(on)people[i].tasks.push(n);save()}
+function finish(i){if(decision.value&&!note.value.trim()){msg.textContent='Укажите обоснование итогового решения.';return}people[i].note=note.value.trim();people[i].result=decision.value;save();card(i);msg.textContent='Изменения сохранены.'}
+home()
+</script></html>
